@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Task</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body{
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background:linear-gradient(135deg,#667eea,#764ba2);
+        }
+
+        .delete-card{
+            background:#fff;
+            padding:35px;
+            width:420px;
+            border-radius:20px;
+            text-align:center;
+            box-shadow:0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .icon{
+            font-size:60px;
+            margin-bottom:15px;
+        }
+
+        h2{
+            color:#333;
+            margin-bottom:10px;
+        }
+
+        p{
+            color:#666;
+            margin-bottom:25px;
+            line-height:1.6;
+        }
+
+        .task-name{
+            color:#e63946;
+            font-weight:bold;
+        }
+
+        .btn-group{
+            display:flex;
+            justify-content:center;
+            gap:15px;
+        }
+
+        .btn{
+            padding:12px 25px;
+            border:none;
+            border-radius:10px;
+            cursor:pointer;
+            font-size:15px;
+            text-decoration:none;
+            transition:0.3s;
+        }
+
+        .delete-btn{
+            background:#e63946;
+            color:white;
+        }
+
+        .delete-btn:hover{
+            background:#c1121f;
+            transform:translateY(-2px);
+        }
+
+        .cancel-btn{
+            background:#e9ecef;
+            color:#333;
+        }
+
+        .cancel-btn:hover{
+            background:#d6d6d6;
+            transform:translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="delete-card">
+        <div class="icon">🗑️</div>
+
+        <h2>Delete Task</h2>
+
+        <p>
+            Are you sure you want to delete
+            <span class="task-name">"{{ task.title }}"</span>?
+            <br>
+            This action cannot be undone.
+        </p>
+
+        <div class="btn-group">
+            <form method="POST">
+                {% csrf_token %}
+                <button type="submit" class="btn delete-btn">
+                    Delete
+                </button>
+            </form>
+
+            <a href="{% url 'todo:task_list' %}" class="btn cancel-btn">
+                Cancel
+            </a>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,133 @@
+{% extends 'todo/base.html' %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-lg-7 col-md-9">
+
+        <div class="card border-0 shadow-lg">
+
+            <div class="card-header bg-primary text-white text-center py-4">
+                <h2 class="mb-0">
+                    {% if task %}
+                        ✏️ Edit Task
+                    {% else %}
+                        ➕ Create New Task
+                    {% endif %}
+                </h2>
+            </div>
+
+            <div class="card-body p-4">
+
+                {% if error %}
+                    <div class="alert alert-danger alert-dismissible fade show">
+                        {{ error }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endif %}
+
+                <form method="post">
+                    {% csrf_token %}
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">
+                            📝 Task Title
+                        </label>
+
+                        <input
+                            type="text"
+                            name="title"
+                            class="form-control form-control-lg"
+                            placeholder="Enter task title..."
+                            value="{{ title_text }}"
+                        >
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">
+                            📄 Description
+                        </label>
+
+                        <textarea
+                            name="description"
+                            rows="5"
+                            class="form-control"
+                            placeholder="Write task details..."
+                        >{{ desc_text }}</textarea>
+                    </div>
+
+                    {% if task %}
+                    <div class="form-check form-switch mb-4">
+                        <input
+                            type="checkbox"
+                            name="completed"
+                            class="form-check-input"
+                            id="completedSwitch"
+                            {% if completed %}checked{% endif %}
+                        >
+
+                        <label class="form-check-label fw-bold" for="completedSwitch">
+                            ✅ Mark as Completed
+                        </label>
+                    </div>
+                    {% endif %}
+
+                    <div class="d-flex justify-content-between">
+
+                        <a href="{% url 'todo:task_list' %}"
+                           class="btn btn-outline-secondary btn-lg">
+                            ← Cancel
+                        </a>
+
+                        <button type="submit"
+                                class="btn btn-success btn-lg px-4">
+                            💾 Save Task
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<style>
+.card{
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.card-header{
+    background:linear-gradient(135deg,#4f46e5,#7c3aed) !important;
+}
+
+.form-control{
+    border-radius:12px;
+    padding:12px;
+}
+
+.form-control:focus{
+    box-shadow:0 0 15px rgba(79,70,229,.25);
+    border-color:#4f46e5;
+}
+
+.btn{
+    border-radius:12px;
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:translateY(-2px);
+}
+
+.form-switch .form-check-input{
+    width:3rem;
+    height:1.5rem;
+}
+</style>
+
+{% endblock %}
